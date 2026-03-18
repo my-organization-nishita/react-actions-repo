@@ -1,0 +1,22 @@
+name: "React Build and Deploy"
+description: "Build React app and deploy to S3"
+
+inputs:
+  bucket-name:
+    required: true
+    description: "S3 bucket name"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install dependencies
+      run: npm install
+      shell: bash
+
+    - name: Build React App
+      run: npm run build
+      shell: bash
+
+    - name: Deploy to S3
+      run: aws s3 sync build/ s3://${{ inputs.bucket-name }}
+      shell: bash
